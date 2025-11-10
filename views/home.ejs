@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Famous Quotes </title>
+    <link 
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous">
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous">
+        </script>    
+    <link rel="stylesheet" href="/css/home.css">
+</head>
+<body class="text-center">
+    <%- include('partials/header') %>
+    <h1 class="bg-primary text-white m-4">Famous Quotes </h1>
+
+    <!-- Users are able to search quotes by keyword -->
+    <!-- An error in red is displayed on the page if the keyword has less
+    than 3 characters -->
+    <div class="search-bar">
+    <form action="/searchByKeyword" id="searchByKeywordForm" method="GET">
+
+        <label>
+            Keyword: 
+            <input type="text" name="keyword" id="keyword">
+        </label>
+       <button class="btn btn-outline-success">Search</button>
+
+       <!-- Error message placeholder, this will stay empty until home.js fills it with text -->
+        <div id="errorMsg" class="text-danger mt-1"></div>
+
+    </form></div><!-- <div class="search-bar"> -->
+
+     
+    <!-- Users are able to to search quotes by Authur's name. Author's full name
+    comes from database -->
+    <div class="search=bar">
+    <form action="/searchByAuthor" id="searchByAuthorForm" method="GET">
+
+        <label>
+            Author:
+            <select name="authorId">
+                <% for (row of rows) { %>
+                    <option value="<%=row.authorId %>">
+                    <%=row.firstName %> <%= row.lastName %>
+                    </option>
+                <% } %>
+            </select>
+        </label>
+
+        <button class="btn btn-outline-success">Search</button>
+
+    </form></div><!-- <div class="search=bar"> -->
+
+    <!-- TODO: The quote's author is displayed alongside the quote -->
+    <!-- TODO: When clicking on the author's name, all author's info is
+    displayed within a bootstrap modal, including author's picture -->
+
+    <!-- TODO: Users are able to search quotes by category, Category list comes
+    from database. -->
+    <form action="/searchByCategory">
+        Category: 
+        <select name="category">
+            <% for (row of rows) { %>
+                <option value="<%=row.category %>"> <%= row.category %>
+            <% } %>
+        </select>
+        <button class="btn btn-outline-success">Search</button>
+    </form>
+    <!-- TODO: Users are able to quotes by the range of likes(min - max) -->
+    <form action="/searchByLikes">
+    </form>
+
+    <!-- TODO: App has a nice design -->
+
+    <!-- Admin -->
+    <form action="/addAuthor">
+        <button id="">New Author</button>
+    </form>
+
+    <script src="/js/home.js"></script>
+    <%- include('partials/footer') %>
+</body>
+
+</html>

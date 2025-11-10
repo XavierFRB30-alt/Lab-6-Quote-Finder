@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adding New Author</title>
+    <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+    crossorigin="anonymous">
+</head>
+<body>
+    <%- include('partials/header', {title: 'Add Author'}) %>
+    <h1>Adding New Author</h1>
+
+    <form action="/addAuthor" method="POST">
+        First Name: <input type="text" name="fn"><br>
+        Last Name: <input type="text" name="ln"><br>
+        Date of Birth: <input type="date" name="dob"><br>
+        Date of Death: <input type="date" name="dod"><br>
+        Sex: <input type="radio" name="sex"><label>female</label> <input type="radio" name="sex"><label>male</label><br>
+        Profession: <input type="text" name="prof"><br>
+        Country: <input type="text" name="country"><br>
+        Portrait Link: <textarea name="portrait"></textarea><br>
+        Biography: <textarea name="bio"></textarea><br>
+        <button>Add Author</button>
+    </form>
+    <%- include('partials/footer') %>
+</body>
+</html>

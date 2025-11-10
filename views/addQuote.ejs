@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adding New Quote</title>
+    <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+    crossorigin="anonymous">
+</head>
+<body>
+    <%- include('partials/header', {title: 'Add Quote'}) %>
+    <h1>Adding New Quote</h1>
+    
+    <form action="/addQuote" method="POST">
+        Quote: <br><textarea name="quote"></textarea><br>
+        Author: <br><select name="author">
+            <% for(let author in authors){ %>
+            <option value="<%= author.authorId %>"> <%= author.lastName %>, <%= author.firstName %></option>
+            <% } %>
+        </select><br>
+        Category: <br><select name="category">
+            <% for(let cat in categorys){ %>
+            <option value="<%= cat.category %>"> <%= cat.category %></option>
+            <% } %>
+        </select><br>
+        <button>Add Quote</button>
+    </form>
+    <%- include('partials/footer') %>
+</body>
+</html>
